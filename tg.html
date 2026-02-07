@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Monster Catch — Open in Telegram</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="header">
+            <div class="badge">🐾</div>
+            <div>
+                <h1 class="h1">Monster Catch</h1>
+                <div class="small">Tap to open in Telegram</div>
+            </div>
+        </div>
+
+        <p class="p">
+            Если TikTok открыл эту страницу во встроенном браузере — нажми кнопку ниже.
+        </p>
+
+        <a id="openBtn" class="btn" href="#" rel="noopener">
+            <span>Open in Telegram</span> <span>➜</span>
+        </a>
+
+        <div class="row">
+            <div class="pill">✅ Works from TikTok</div>
+            <div class="pill">🔒 Safe link</div>
+            <div class="pill">⚡ Fast</div>
+        </div>
+
+        <hr />
+
+        <div class="footer">
+            <span class="small">Privacy Policy:</span>
+            <a href="privacy.html">Read</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ✅ SET THIS:
+    const username = "@monster_catch_bot"; // e.g. MonsterCatchBot
+    const httpsLink = "https://t.me/monster_catch_bot" + username;
+    const deepLink = "tg://resolve?domain=" + username;
+
+    const btn = document.getElementById("openBtn");
+    btn.href = httpsLink;
+
+    function tryOpenTelegram() {
+        // 1) try deep link (works if allowed)
+        window.location.href = deepLink;
+
+        // 2) fallback to https after short delay
+        setTimeout(() => {
+            window.location.href = httpsLink;
+        }, 700);
+    }
+
+    // Auto attempt once on load (not too aggressive)
+    setTimeout(tryOpenTelegram, 300);
+
+    // On click, force attempt again
+    btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        tryOpenTelegram();
+    });
+</script>
+</body>
+</html>

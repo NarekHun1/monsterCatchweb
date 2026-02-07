@@ -1,0 +1,110 @@
+:root{
+    --bg:#070712;
+    --card:rgba(255,255,255,.08);
+    --stroke:rgba(255,255,255,.14);
+    --text:rgba(255,255,255,.95);
+    --muted:rgba(255,255,255,.70);
+    --btn:#2AABEE; /* Telegram blue */
+    --btn2:#1f90cc;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    background: radial-gradient(1200px 800px at 20% 10%, rgba(196,123,255,.18), transparent 60%),
+    radial-gradient(900px 600px at 80% 20%, rgba(103,213,255,.14), transparent 55%),
+    var(--bg);
+    color:var(--text);
+}
+
+a{color:inherit}
+.container{
+    max-width:920px;
+    margin:0 auto;
+    padding:28px 16px 60px;
+}
+.card{
+    background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+    border:1px solid var(--stroke);
+    border-radius:18px;
+    padding:18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+}
+.badge{
+    width:44px;height:44px;
+    border-radius:14px;
+    display:grid;place-items:center;
+    background: rgba(42,171,238,.14);
+    border:1px solid rgba(42,171,238,.35);
+}
+.h1{font-size:22px;font-weight:800;line-height:1.2;margin:0}
+.p{margin:10px 0;color:var(--muted);line-height:1.6}
+
+.btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:14px 16px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.12);
+    background: linear-gradient(180deg, var(--btn), var(--btn2));
+    color:white;
+    font-weight:800;
+    text-decoration:none;
+    box-shadow: 0 12px 30px rgba(42,171,238,.25);
+}
+.btn:active{transform: translateY(1px)}
+.small{
+    font-size:12px;
+    color:rgba(255,255,255,.60);
+}
+.row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:12px;
+}
+.pill{
+    padding:10px 12px;
+    border-radius:999px;
+    background: rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.10);
+    color:rgba(255,255,255,.78);
+    font-size:13px;
+}
+hr{
+    border:none;
+    border-top:1px solid rgba(255,255,255,.10);
+    margin:16px 0;
+}
+h2{
+    margin:18px 0 8px;
+    font-size:18px;
+}
+ul{margin:8px 0 0 18px; color:rgba(255,255,255,.78); line-height:1.65}
+code{
+    background: rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.10);
+    padding:2px 6px;
+    border-radius:8px;
+}
+.footer{
+    margin-top:14px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:center;
+    color:rgba(255,255,255,.60);
+    font-size:13px;
+}
+.footer a{color:rgba(255,255,255,.85)}
